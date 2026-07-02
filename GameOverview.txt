@@ -1,0 +1,61 @@
+-- "The Game of Many Pews" --
+
+This game is a bullet hell game with a Tiger (the protagonist) has to dodge bullets that come their way.
+
+
+-- Movement: --
+
+Controls are WASD / Arrow Keys OR the accelerometer can be used like a joystick.
+All inputs can be entered simultaneously. 
+
+When the accelerometer is played down on its side, it will stop reading input from it. Allowing just WASD / Arrow Controls to be used without extra inputs from the accelerometer.
+
+The player can only move within the bounds of the game (800, 600)
+
+
+-- Scoring: --
+
+Score is based on time (~100/s) + bonus from power ups (500)
+High Score is recorded in a text file for storage
+
+
+-- Getting Hit / On Death: --
+
+Max HP is "5" and is recorded on the top left below the score.
+HP decreases by 1 per hit, and each hit gives a second of invulnerability.
+Invulnerability/Getting Hit is animated by the character flickering.
+
+On Death, the player is sent back to spawn to get back to playing as quick as possible. And, the HP is reset back to 5. Note that the same bullets will still exist on the battlefield as they didn't die with the player.
+
+
+-- Bullets: --
+
+There are five types of bullets with different sizes, speeds, and trajectories
+- Homing Bullet 	(moves towards the player's position)
+- Speed Bullet 		(moves in a quick, slightly randomized, arc)
+- Laser Bullet 		(large bullet that moves quickly downward)
+- Spiral Bullet 	(moves slowly downward while spiraling)
+- Bouncing Bullet 	(moves down and bounces off the screen border)
+
+
+-- Power Ups: --
+
+There are three types of power ups and each give 500 points to the score when picked up
+- Speed Power Up		(doubles the speed of the player + blurs player sprite)
+- Invincibility Power Up	(makes bullets deal no damage + changes player sprite colour)
+- Ctrl Bullet Speed Power Up	(adjusts the speed of the bullets)
+
+The power ups are pulsating circles with a white dot in the center that fall from the top of the screen and get deleted once they reach the bottom.
+
+
+-- Fallback Code for Sprites/Serial Connections/etc.: --
+
+The sprites of the bullets and protagonist can be changed easily by changing their file in the bin/Debug folder. However, if the code cannot detect a sprite a default shape for that entity will be drawn instead.
+
+The code sends "a" to the serial port when the game is opened and "z" when the game is closed. If no serial port is detecting upon game opening, a message box will appear to notify the player. The game can then be played with just keyboard controls.
+
+
+-- Extra Notes: --
+
+Sprites are fully customized.
+
